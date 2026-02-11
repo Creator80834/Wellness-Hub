@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free mental health and wellness resources. Evidence-based tools for anxiety, stress, depression, and emotional wellbeing. Available 24/7 worldwide.">
+    <meta name="keywords" content="mental health, wellness, meditation, anxiety relief, stress management, free resources, mental wellness tools">
+    <meta name="author" content="WellnessHub">
+    <meta property="og:title" content="WellnessHub - Free Mental Health & Wellness Resources">
+    <meta property="og:description" content="Evidence-based tools and resources to support your mental health journey. Available to everyone, everywhere.">
+    <meta property="og:type" content="website">
+    <title>WellnessHub - Free Mental Health & Wellness Resources</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --accent: #14b8a6;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border: #475569;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            border: 2px solid var(--border);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .tool-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: grayscale(0.3);
+            transition: filter 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            filter: grayscale(0);
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .tool-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Interactive Sections */
+        .interactive-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .interactive-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .interactive-section > p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        /* Breathing Exercise */
+        .breathing-exercise {
+            text-align: center;
+        }
+
+        .breathing-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            margin: 3rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.5);
+            position: relative;
+        }
+
+        .breathing-circle::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0.3;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.1; }
+        }
+
+        .breathing-circle.inhale {
+            animation: breatheIn 4s ease-in-out;
+        }
+
+        .breathing-circle.hold {
+            animation: none;
+        }
+
+        .breathing-circle.exhale {
+            animation: breatheOut 8s ease-in-out;
+        }
+
+        @keyframes breatheIn {
+            from { transform: scale(1); }
+            to { transform: scale(1.3); }
+        }
+
+        @keyframes breatheOut {
+            from { transform: scale(1.3); }
+            to { transform: scale(1); }
+        }
+
+        .breathing-instruction {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .breathing-controls {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Mood Tracker */
+        .mood-options {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .mood-btn {
+            font-size: 4rem;
+            padding: 1.5rem;
+            border: 3px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--surface);
+            position: relative;
+        }
+
+        .mood-btn:hover {
+            transform: scale(1.15);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .mood-btn.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .mood-btn:active {
+            transform: scale(1.05);
+        }
+
+        /* Inputs */
+        .journal-input {
+            width: 100%;
+            padding: 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+            background: var(--surface);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .journal-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .journal-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Journal List */
+        .journal-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .journal-item {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .journal-item:hover {
+            background: var(--card);
+            transform: translateX(5px);
+        }
+
+        .journal-item strong {
+            color: var(--primary-light);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .delete-btn {
+            float: right;
+            background: var(--error);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: linear-gradient(135deg, var(--error) 0%, #dc2626 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .emergency-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .emergency-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 800;
+        }
+
+        .emergency-box > p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .crisis-numbers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .crisis-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .crisis-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .crisis-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .crisis-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0.3rem 0;
+        }
+
+        .crisis-card strong {
+            font-size: 1.5rem;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* Support Section (Monetization) */
+        .support-section {
+            background: var(--surface);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .support-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+
+        .support-card {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .support-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .support-card .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        .support-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .support-card li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .support-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--background);
+            color: var(--text-secondary);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--card);
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            max-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 1rem;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 4px 6px var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .container {
+                padding: 3rem 1.5rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interactive-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .breathing-circle {
+                width: 200px;
+                height: 200px;
+                font-size: 1.2rem;
+            }
+
+            .mood-btn {
+                font-size: 3rem;
+                padding: 1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toast {
+                right: 1rem;
+                left: 1rem;
+                bottom: 1rem;
+            }
+        }
+
+        /* Accessibility */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .hero-cta, .breathing-controls, .support-section, footer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <nav role="navigation" aria-label="Main navigation">
+            <div class="logo" aria-label="WellnessHub">
+                <span>🌱</span>
+                <span>WellnessHub</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+                ☰
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#exercises">Exercises</a></li>
+                <li><a href="#support">Support</a></li>
+                <li><a href="#crisis">Crisis</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <h1>Your Free Mental Wellness Companion</h1>
+            <p>Evidence-based tools and resources to support your mental health journey. Available to everyone, everywhere, anytime.</p>
+            <div class="hero-cta">
+                <a href="#tools" class="btn">Get Started Free</a>
+                <a href="#support" class="btn btn-secondary">Support This Project</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container" id="tools">
+            <h2 class="section-title">Free Wellness Tools</h2>
+            <p class="section-subtitle">Science-backed tools to improve your mental wellbeing, available 24/7</p>
+            
+            <div class="tools-grid">
+                <article class="tool-card">
+                    <span class="tool-icon" role="img" aria-label="Meditation">🧘</span>
+                    <h3>Guided Breathing</h3>
+                    <p>Calm your mind with science-backed breathing exercises. Reduces stress and anxiety in just 2 minutes.</p>
+                    <button class="btn" onclick="scrollToSection('breathing')" aria-label="Start breathing exercise">Start Now</button>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-icon" role="img" aria-label="Journal">📝</span>
+                    <h3>Gratitude Journal</h3>
+                    <p>Build resilience and happiness by noting things you're grateful for. Backed by positive psychology research.</p>
+                    <button class="btn" onclick="scrollToSection('gratitude')" aria-label="Open gratitude journal">Begin Writing</button>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-icon" role="img" aria-label="Emotions">😊</span>
+                    <h3>Mood Tracker</h3>
+                    <p>Track your emotional patterns over time. Understanding your moods is the first step to managing them.</p>
+                    <button class="btn" onclick="scrollToSection('mood')" aria-label="Track your mood">Track Mood</button>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-icon" role="img" aria-label="Self-care">💪</span>
+                    <h3>Self-Care Tips</h3>
+                    <p>Practical, actionable advice for taking care of your mental health every day.</p>
+                    <button class="btn" onclick="showSelfCareTip()" aria-label="Get daily self-care tip">Get Daily Tip</button>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-icon" role="img" aria-label="Goals">🎯</span>
+                    <h3>Goal Setting</h3>
+                    <p>Break down overwhelming tasks into manageable steps. Build momentum and achieve your goals.</p>
+                    <button class="btn" onclick="scrollToSection('goals')" aria-label="Set your goals">Set Goals</button>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-icon" role="img" aria-label="Resources">📚</span>
+                    <h3>Mental Health Library</h3>
+                    <p>Access free educational resources about anxiety, depression, stress, and more.</p>
+                    <button class="btn" onclick="scrollToSection('resources')" aria-label="Learn more about mental health">Learn More</button>
+                </article>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <div class="stat-label">Free Forever</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <div class="stat-label">Available Anytime</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">Private</span>
+                    <div class="stat-label">Data Stays Local</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">Global</span>
+                    <div class="stat-label">Worldwide Access</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="exercises">
+            <h2 class="section-title">Interactive Exercises</h2>
+            <p class="section-subtitle">Engage with tools that help you build mental wellness habits</p>
+
+            <article class="interactive-section breathing-exercise" id="breathing">
+                <h3>4-7-8 Breathing Exercise</h3>
+                <p>This technique activates your parasympathetic nervous system, promoting relaxation and reducing anxiety.</p>
+                <div class="breathing-circle" id="breathingCircle" aria-live="polite" aria-atomic="true">
+                    <div class="breathing-text">Ready</div>
+                    <div class="breathing-instruction">Click Start</div>
+                </div>
+                <div class="breathing-controls">
+                    <button class="btn" id="startBreathing" onclick="startBreathingExercise()">Start Exercise</button>
+                    <button class="btn btn-secondary" id="stopBreathing" onclick="stopBreathingExercise()" style="display: none;">Stop</button>
+                </div>
+                <p><strong>Instructions:</strong> Inhale for 4 seconds, hold for 7 seconds, exhale for 8 seconds. Repeat 4 times for best results.</p>
+            </article>
+
+            <article class="interactive-section mood-tracker" id="mood">
+                <h3>How Are You Feeling Today?</h3>
+                <p>Select your current mood. Tracking helps you identify patterns and triggers over time.</p>
+                <div class="mood-options" role="radiogroup" aria-label="Select your mood">
+                    <button class="mood-btn" onclick="selectMood('😊', 'Great', event)" title="Great" aria-label="Great mood">😊</button>
+                    <button class="mood-btn" onclick="selectMood('🙂', 'Good', event)" title="Good" aria-label="Good mood">🙂</button>
+                    <button class="mood-btn" onclick="selectMood('😐', 'Okay', event)" title="Okay" aria-label="Okay mood">😐</button>
+                    <button class="mood-btn" onclick="selectMood('😔', 'Down', event)" title="Down" aria-label="Feeling down">😔</button>
+                    <button class="mood-btn" onclick="selectMood('😰', 'Anxious', event)" title="Anxious" aria-label="Anxious mood">😰</button>
+                </div>
+                <div id="moodResult" aria-live="polite"></div>
+            </article>
+
+            <article class="interactive-section gratitude-journal" id="gratitude">
+                <h3>Gratitude Journal</h3>
+                <p>Write down things you're grateful for today. Research shows this simple practice can significantly boost happiness and life satisfaction.</p>
+                <label for="gratitudeInput" class="visually-hidden">Enter your gratitude entry</label>
+                <textarea class="journal-input" id="gratitudeInput" placeholder="I'm grateful for..." aria-label="Gratitude entry"></textarea>
+                <button class="btn" onclick="addGratitude()">Save Entry</button>
+                <ul class="journal-list" id="gratitudeList" aria-live="polite"></ul>
+            </article>
+
+            <article class="interactive-section" id="goals">
+                <h3>SMART Goal Planner</h3>
+                <p>Set Specific, Measurable, Achievable, Relevant, and Time-bound goals to track your progress.</p>
+                <label for="goalInput" class="visually-hidden">Enter your goal</label>
+                <textarea class="journal-input" id="goalInput" placeholder="My goal is to..." aria-label="Goal entry"></textarea>
+                <button class="btn" onclick="addGoal()">Create Goal</button>
+                <ul class="journal-list" id="goalList" aria-live="polite"></ul>
+            </article>
+        </section>
+
+        <section class="emergency-section" id="crisis">
+            <div class="emergency-box">
+                <h3>🆘 In Crisis? Get Help Now</h3>
+                <p>If you're experiencing a mental health crisis, please reach out immediately. You're not alone, and help is available 24/7.</p>
+                
+                <div class="crisis-numbers">
+                    <div class="crisis-card">
+                        <h4>🇺🇸 USA</h4>
+                        <p><strong>988</strong></p>
+                        <p>Suicide & Crisis Lifeline</p>
+                        <p>Text or Call Anytime</p>
+                    </div>
+                    <div class="crisis-card">
+                        <h4>🇬🇧 UK</h4>
+                        <p><strong>116 123</strong></p>
+                        <p>Samaritans</p>
+                        <p>24/7 Support Line</p>
+                    </div>
+                    <div class="crisis-card">
+                        <h4>🇨🇦 Canada</h4>
+                        <p><strong>1-833-456-4566</strong></p>
+                        <p>Crisis Services Canada</p>
+                        <p>Free & Confidential</p>
+                    </div>
+                    <div class="crisis-card">
+                        <h4>🌍 International</h4>
+                        <p><strong>findahelpline.com</strong></p>
+                        <p>Global Directory</p>
+                        <p>Find Local Support</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 2rem; font-size: 1.05rem;">These services are free, confidential, and available 24/7. You deserve support.</p>
+            </div>
+        </section>
+
+        <section class="support-section" id="support">
+            <div class="container">
+                <h2 class="section-title">Support This Project</h2>
+                <p class="section-subtitle">WellnessHub is free forever. Your support helps us maintain and improve these resources for everyone.</p>
+                
+                <div class="support-cards">
+                    <div class="support-card">
+                        <h3>☕ Buy a Coffee</h3>
+                        <div class="price">$5</div>
+                        <p>Help keep the servers running</p>
+                        <ul>
+                            <li>Support free access</li>
+                            <li>One-time contribution</li>
+                            <li>No commitment</li>
+                        </ul>
+                        <button class="btn" onclick="supportProject('coffee')">Support Once</button>
+                    </div>
+
+                    <div class="support-card">
+                        <h3>💙 Monthly Supporter</h3>
+                        <div class="price">$10/mo</div>
+                        <p>Help us grow and improve</p>
+                        <ul>
+                            <li>All tools remain free</li>
+                            <li>Early access to features</li>
+                            <li>Support community</li>
+                            <li>Cancel anytime</li>
+                        </ul>
+                        <button class="btn" onclick="supportProject('monthly')">Support Monthly</button>
+                    </div>
+
+                    <div class="support-card">
+                        <h3>🌟 Sponsor</h3>
+                        <div class="price">Custom</div>
+                        <p>Partner with us</p>
+                        <ul>
+                            <li>Corporate sponsorship</li>
+                            <li>Brand visibility</li>
+                            <li>Custom solutions</li>
+                            <li>Tax deductible</li>
+                        </ul>
+                        <button class="btn" onclick="supportProject('sponsor')">Contact Us</button>
+                    </div>
+                </div>
+
+                <div id="resources" style="margin-top: 4rem;">
+                    <h3 style="text-align: center; font-size: 1.8rem; margin-bottom: 2rem; color: var(--text-primary);">Other Ways to Support</h3>
+                    <div class="tools-grid" style="max-width: 900px; margin: 0 auto;">
+                        <div class="tool-card">
+                            <span class="tool-icon">💬</span>
+                            <h3>Share With Others</h3>
+                            <p>Help someone in need by sharing WellnessHub on social media or with friends.</p>
+                        </div>
+                        <div class="tool-card">
+                            <span class="tool-icon">⭐</span>
+                            <h3>Leave Feedback</h3>
+                            <p>Your suggestions help us improve and serve the community better.</p>
+                        </div>
+                        <div class="tool-card">
+                            <span class="tool-icon">🤝</span>
+                            <h3>Volunteer</h3>
+                            <p>Join our community of volunteers helping to improve mental health access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <span>🌱</span>
+                <span>WellnessHub</span>
+            </div>
+            <p style="margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">Free mental health resources for everyone. This website provides general wellness information and is not a substitute for professional medical advice.</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Facebook" title="Facebook">f</a>
+                <a href="#" class="social-btn" aria-label="Twitter" title="Twitter">𝕏</a>
+                <a href="#" class="social-btn" aria-label="Instagram" title="Instagram">📷</a>
+                <a href="#" class="social-btn" aria-label="LinkedIn" title="LinkedIn">in</a>
+            </div>
+
+            <div class="footer-links">
+                <a href="#crisis">Crisis Resources</a>
+                <a href="#support">Support Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">© 2026 WellnessHub. Made with 💜 for the world.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.6;">If you're experiencing a mental health crisis, please contact emergency services or a crisis helpline immediately.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <script>
+        // Utility Functions
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const isExpanded = navLinks.classList.contains('active');
+                mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+            });
+
+            // Close menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // Breathing Exercise
+        let breathingInterval;
+        let breathingTimeout;
+        let breathingCycles = 0;
+
+        function startBreathingExercise() {
+            const circle = document.getElementById('breathingCircle');
+            const startBtn = document.getElementById('startBreathing');
+            const stopBtn = document.getElementById('stopBreathing');
+            
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-flex';
+            breathingCycles = 0;
+            
+            runBreathingCycle();
+        }
+
+        function runBreathingCycle() {
+            if (breathingCycles >= 4) {
+                stopBreathingExercise();
+                showToast('Great job! You completed the breathing exercise.', 'success');
+                return;
+            }
+
+            const circle = document.getElementById('breathingCircle');
+            
+            // Inhale (4 seconds)
+            circle.querySelector('.breathing-text').textContent = 'Inhale';
+            circle.querySelector('.breathing-instruction').textContent = '4 seconds';
+            circle.className = 'breathing-circle inhale';
+            
+            breathingTimeout = setTimeout(() => {
+                // Hold (7 seconds)
+                circle.querySelector('.breathing-text').textContent = 'Hold';
+                circle.querySelector('.breathing-instruction').textContent = '7 seconds';
+                circle.className = 'breathing-circle hold';
+                
+                breathingTimeout = setTimeout(() => {
+                    // Exhale (8 seconds)
+                    circle.querySelector('.breathing-text').textContent = 'Exhale';
+                    circle.querySelector('.breathing-instruction').textContent = '8 seconds';
+                    circle.className = 'breathing-circle exhale';
+                    
+                    breathingTimeout = setTimeout(() => {
+                        breathingCycles++;
+                        runBreathingCycle();
+                    }, 8000);
+                }, 7000);
+            }, 4000);
+        }
+
+        function stopBreathingExercise() {
+            const circle = document.getElementById('breathingCircle');
+            const startBtn = document.getElementById('startBreathing');
+            const stopBtn = document.getElementById('stopBreathing');
+            
+            clearTimeout(breathingTimeout);
+            circle.className = 'breathing-circle';
+            circle.querySelector('.breathing-text').textContent = 'Ready';
+            circle.querySelector('.breathing-instruction').textContent = 'Click Start';
+            
+            startBtn.style.display = 'inline-flex';
+            stopBtn.style.display = 'none';
+            breathingCycles = 0;
+        }
+
+        // Gratitude Journal
+        function addGratitude() {
+            const input = document.getElementById('gratitudeInput');
+            const list = document.getElementById('gratitudeList');
+            const text = input.value.trim();
+            
+            if (!text) {
+                showToast('Please write something first', 'error');
+                return;
+            }
+            
+            const li = document.createElement('li');
+            li.className = 'journal-item';
+            const date = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            const time = new Date().toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            li.innerHTML = `
+                <button class="delete-btn" onclick="deleteEntry(this)" aria-label="Delete entry">Delete</button>
+                <strong>${date} at ${time}</strong><br>
+                ${escapeHtml(text)}
+            `;
+            
+            list.insertBefore(li, list.firstChild);
+            input.value = '';
+            
+            saveToStorage('gratitude', text, `${date} ${time}`);
+            showToast('Gratitude entry saved!', 'success');
+        }
+
+        // Goal Planner
+        function addGoal() {
+            const input = document.getElementById('goalInput');
+            const list = document.getElementById('goalList');
+            const text = input.value.trim();
+            
+            if (!text) {
+                showToast('Please write a goal first', 'error');
+                return;
+            }
+            
+            const li = document.createElement('li');
+            li.className = 'journal-item';
+            const date = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            li.innerHTML = `
+                <button class="delete-btn" onclick="deleteEntry(this)" aria-label="Delete goal">Delete</button>
+                <strong>Goal set on ${date}</strong><br>
+                ${escapeHtml(text)}
+            `;
+            
+            list.insertBefore(li, list.firstChild);
+            input.value = '';
+            
+            saveToStorage('goals', text, date);
+            showToast('Goal created successfully!', 'success');
+        }
+
+        // Mood Tracker
+        function selectMood(emoji, feeling, event) {
+            const buttons = document.querySelectorAll('.mood-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            const result = document.getElementById('moodResult');
+            const date = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            const time = new Date().toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            result.innerHTML = `
+                <div class="journal-item" style="margin-top: 1.5rem;">
+                    <strong>${date} at ${time}</strong><br>
+                    You're feeling: ${emoji} ${feeling}
+                    ${getMoodAdvice(feeling)}
+                </div>
+            `;
+            
+            saveToStorage('mood', `${emoji} ${feeling}`, `${date} ${time}`);
+            showToast('Mood tracked!', 'success');
+        }
+
+        function getMoodAdvice(feeling) {
+            const advice = {
+                'Great': '<br><br>🌟 Wonderful! Take a moment to appreciate this feeling and what contributed to it.',
+                'Good': '<br><br>😊 That\'s great! Keep up the positive momentum and be proud of yourself.',
+                'Okay': '<br><br>💙 Remember, it\'s perfectly okay to feel neutral. Be kind to yourself today.',
+                'Down': '<br><br>🤗 It\'s okay to feel down sometimes. Consider talking to someone you trust, or try a breathing exercise above.',
+                'Anxious': '<br><br>🫂 Try the 4-7-8 breathing exercise above. It can help calm your nervous system. You\'re not alone.'
+            };
+            return advice[feeling] || '';
+        }
+
+        // Self-care Tips
+        const selfCareTips = [
+            "Take a 5-minute walk outside and notice three things you can see, hear, and feel.",
+            "Drink a full glass of water. Hydration significantly affects your mood and energy levels.",
+            "Send a kind message to someone you care about. Connection boosts wellbeing.",
+            "Do 10 jumping jacks or stretches. Movement releases endorphins that improve mood.",
+            "Write down one thing that went well today, no matter how small it seems.",
+            "Take three deep breaths, focusing only on the sensation of breathing.",
+            "Listen to a song that makes you feel good and allow yourself to enjoy it fully.",
+            "Tidy up one small area of your space. A clear environment can help clear your mind.",
+            "Practice saying no to something that drains your energy. Your time is valuable.",
+            "Set a 5-minute timer and do something creative or fun, just for yourself.",
+            "Step away from screens for 10 minutes and rest your eyes.",
+            "Eat something nutritious that you enjoy. Nourishing your body nourishes your mind.",
+            "Write down three things you're looking forward to this week.",
+            "Do something kind for yourself without feeling guilty about it.",
+            "Reach out to a friend or loved one, even just to say hello."
+        ];
+
+        function showSelfCareTip() {
+            const tip = selfCareTips[Math.floor(Math.random() * selfCareTips.length)];
+            showToast(tip, 'success');
+        }
+
+        // Local Storage Functions
+        function saveToStorage(type, content, date) {
+            try {
+                const key = `wellnessHub_${type}`;
+                let items = JSON.parse(localStorage.getItem(key) || '[]');
+                items.unshift({ 
+                    content: content, 
+                    date: date, 
+                    timestamp: Date.now(),
+                    id: Date.now() + Math.random()
+                });
+                items = items.slice(0, 100); // Keep last 100 entries
+                localStorage.setItem(key, JSON.stringify(items));
+            } catch (error) {
+                console.error('Error saving to storage:', error);
+            }
+        }
+
+        function loadEntries(type, listId) {
+            try {
+                const key = `wellnessHub_${type}`;
+                const items = JSON.parse(localStorage.getItem(key) || '[]');
+                const list = document.getElementById(listId);
+                
+                items.slice(0, 20).forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'journal-item';
+                    li.innerHTML = `
+                        <button class="delete-btn" onclick="deleteEntry(this)" aria-label="Delete entry">Delete</button>
+                        <strong>${item.date}</strong><br>
+                        ${escapeHtml(item.content)}
+                    `;
+                    list.appendChild(li);
+                });
+            } catch (error) {
+                console.error('Error loading entries:', error);
+            }
+        }
+
+        function deleteEntry(button) {
+            if (confirm('Are you sure you want to delete this entry?')) {
+                button.parentElement.remove();
+                showToast('Entry deleted', 'success');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Support Functions
+        function supportProject(type) {
+            const messages = {
+                'coffee': 'Thank you for considering supporting WellnessHub! Payment integration coming soon.',
+                'monthly': 'Thank you for considering monthly support! Subscription system coming soon.',
+                'sponsor': 'Thank you for your interest in sponsoring! Please contact us at: sponsor@wellnesshub.org'
+            };
+            showToast(messages[type], 'success');
+        }
+
+        // Keyboard Shortcuts
+        document.getElementById('gratitudeInput')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                addGratitude();
+            }
+        });
+
+        document.getElementById('goalInput')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                addGoal();
+            }
+        });
+
+        // Load saved entries on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadEntries('gratitude', 'gratitudeList');
+                loadEntries('goals', 'goalList');
+            } catch (error) {
+                console.error('Error during initialization:', error);
+            }
+        });
+
+        // Smooth scroll for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Prevent script errors from breaking the site
+        window.addEventListener('error', (e) => {
+            console.error('Global error caught:', e.error);
+            return true;
+        });
+    </script>
+</body>
+</html>
